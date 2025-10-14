@@ -34,16 +34,14 @@ Como gestor del proyecto usaremos _Apache Maven_ que nos permite construirlo, ge
 Los frameworks a utilizar serán Spring y Vaadin.
 
 
-## 1.4)
+## 1.4) Hitos / Milestones
 
 | Hito   | Descripción     | Fecha |
 |--------|-----------------------------|---------------|
 | Hito 0 | Entrega de Plan de proyecto | 16 de Octubre | 
 | Hito 1 | Diagramas de análisis y casos de uso | 26 de Octubre |
-
 | Hito 2 | Diseño y creación de la base de datos | 28 de Octubre |
 | Hito 3 | Conexión y pruebas de la BD con el backend | 3 de Noviembre |
-
 | Hito 4 | Interfaz de pedidos básica | 8 de Noviembre |
 | Hito 5 | Módulos de autenticación y login | 15 de Noviembre |
 | Hito 6 | Interfaz de empleados básica | 22 de Noviembre |
@@ -51,7 +49,6 @@ Los frameworks a utilizar serán Spring y Vaadin.
 | Hito 8 | Módulos de gestión y control de estado de pedidos | 12 de Diciembre |
 | Hito 9 | Ampliación de tests y revisión de código | 18 de Diciembre |
 | Hito 10 | Módulos de análisis de negocio (estadísticas, KPIs) | 25 de Diciembre |
-
 | Hito 11 | Documentación técnica y despliegue final | 3 de Enero |  
 | Hito Final | Entrega del proyecto y defensa obligatoria | 8 de enero |
 
