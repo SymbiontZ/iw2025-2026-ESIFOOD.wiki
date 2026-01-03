@@ -152,7 +152,7 @@ classDiagram
 
 ### Administrador
 
-![alt](/docs/caso_uso_admin.png)
+![Casos de Uso Administrador](/docs/caso_uso_admin.png)
 
 
 
