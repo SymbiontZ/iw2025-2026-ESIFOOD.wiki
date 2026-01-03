@@ -144,7 +144,15 @@ classDiagram
         Simple "*" -- "1" TipoProducto : pertenece_a
 ```
 
+# Diagramas de Casos de Uso
 
+## Actores
+* Administrador
+* Usuario
+
+### Administrador
+
+![alt](/docs/caso_uso_admin.png)
 
 
 
