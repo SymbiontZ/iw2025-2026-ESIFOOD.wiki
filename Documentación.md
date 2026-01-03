@@ -56,8 +56,9 @@ Los frameworks a utilizar serán Spring y Vaadin.
 # Diagrama de Clases (Mermaid)
 
 ```mermaid
-classDiagram LR
-    
+classDiagram 
+        direction LR
+
         %% ==== DEFINICIÓN DE CLASES ====
     
         %% --- Usuarios ---
