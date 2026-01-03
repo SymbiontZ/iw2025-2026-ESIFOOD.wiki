@@ -152,7 +152,7 @@ classDiagram
 
 ### Administrador
 
-![Casos de Uso Administrador](/docs/caso_uso_admin.png)
+![Casos de Uso Administrador](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/caso_uso_admin.png)
 
 
 
