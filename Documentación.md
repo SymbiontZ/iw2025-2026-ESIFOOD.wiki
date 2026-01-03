@@ -120,7 +120,6 @@ classDiagram
         class Establecimiento {
                 String nombre 
                 String direccion 
-                boolean estaDisponible
         }
     
         %% ==== RELACIONES ====
