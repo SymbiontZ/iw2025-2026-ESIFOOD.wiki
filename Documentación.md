@@ -154,6 +154,247 @@ classDiagram
 
 ![Casos de Uso Administrador](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/caso_uso_admin_v02.png)
 
+# Descripción de Casos de Uso
+
+## Consideraciones generales
+
+El sistema distingue dos actores principales: **Administrador** y **Usuario**.  
+La mayoría de los casos de uso requieren que el actor esté **previamente autenticado**, garantizando que cada uno acceda únicamente a las funcionalidades que le corresponden y protegiendo la integridad de los datos.
+
+### Excepciones (no requieren autenticación)
+- **Crear Usuario (Usuario)**: permite el registro inicial en el sistema.
+- **Mostrar Producto (Usuario)**: permite consultar el catálogo público de productos.
+
+Todos los demás casos de uso **sí requieren autenticación**.
+
+Los bloques “Gestionar Usuario”, “Gestionar Pedido”, “Gestionar Producto”, etc., presentes en los diagramas, **no representan casos de uso**, sino agrupaciones funcionales para mejorar la legibilidad.
+
+---
+
+# Casos de Uso – Administrador
+
+## Caso de Uso: Crear Usuario
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite al administrador crear nuevos usuarios en el sistema, indicando datos como nombre, email, teléfono, dirección, tipo de usuario y estado. El sistema valida la información y registra al usuario como activo.
+
+---
+
+## Caso de Uso: Modificar Usuario
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite modificar la información de un usuario existente, incluyendo sus datos personales, tipo de usuario o estado dentro del sistema.
+
+---
+
+## Caso de Uso: Mostrar Usuario
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite consultar la información completa de los usuarios registrados en el sistema sin realizar modificaciones.
+
+---
+
+## Caso de Uso: Eliminar Usuario
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite eliminar o desactivar usuarios que ya no deben tener acceso al sistema.
+
+---
+
+## Caso de Uso: Crear Ingrediente
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite crear nuevos ingredientes indicando su nombre, stock y precio, que posteriormente podrán formar parte de productos.
+
+---
+
+## Caso de Uso: Modificar Ingrediente
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite modificar los datos de un ingrediente existente, como el stock o el precio.
+
+---
+
+## Caso de Uso: Mostrar Ingrediente
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite consultar la información de los ingredientes registrados en el sistema.
+
+---
+
+## Caso de Uso: Eliminar Ingrediente
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite eliminar ingredientes que ya no se utilicen, manteniendo el inventario actualizado.
+
+---
+
+## Caso de Uso: Crear Producto
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite crear nuevos productos (simples o menús), indicando nombre, descripción, precio, disponibilidad, imagen e ingredientes asociados.
+
+---
+
+## Caso de Uso: Modificar Producto
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite modificar la información de un producto existente para actualizar su composición, precio o disponibilidad.
+
+---
+
+## Caso de Uso: Mostrar Producto (Administrador)
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite consultar el catálogo completo de productos registrados en el sistema, con acceso a toda su información.
+
+---
+
+## Caso de Uso: Eliminar Producto
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite eliminar productos que ya no formen parte de la oferta del sistema.
+
+---
+
+## Caso de Uso: Mostrar Pedido (Administrador)
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite consultar cualquier pedido del sistema, incluyendo el usuario que lo realizó, su estado, las líneas de pedido asociadas y el historial de actualizaciones del pedido.
+
+---
+
+## Caso de Uso: Modificar Pedido
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite modificar el estado de un pedido y registrar cambios en su historial, gestionando el ciclo de vida del pedido.
+
+---
+
+## Caso de Uso: Mostrar Establecimiento
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite consultar la información de los establecimientos registrados en el sistema.
+
+---
+
+## Caso de Uso: Modificar Establecimiento
+
+**Actor:** Administrador  
+
+**Descripción:**  
+Permite modificar los datos de un establecimiento existente.
+
+---
+
+# Casos de Uso – Usuario
+
+## Caso de Uso: Crear Usuario (Registro)
+
+**Actor:** Usuario (no autenticado)  
+
+**Descripción:**  
+Permite a un usuario registrarse por primera vez en el sistema introduciendo sus datos personales. El sistema valida la información y crea la cuenta para permitir el acceso posterior.
+
+---
+
+## Caso de Uso: Modificar Usuario
+
+**Actor:** Usuario (autenticado)  
+
+**Descripción:**  
+Permite al usuario modificar sus propios datos personales, manteniendo actualizada su información en el sistema.
+
+---
+
+## Caso de Uso: Mostrar Usuario
+
+**Actor:** Usuario (autenticado)  
+
+**Descripción:**  
+Permite al usuario consultar su propia información registrada en el sistema sin modificarla.
+
+---
+
+## Caso de Uso: Mostrar Producto (Usuario)
+
+**Actor:** Usuario (no autenticado)  
+
+**Descripción:**  
+Permite consultar el catálogo público de productos. El sistema muestra una **lista de productos** con su información principal: nombre, descripción, precio, disponibilidad e imagen (si existe).
+
+---
+
+## Caso de Uso: Crear Pedido
+
+**Actor:** Usuario (autenticado)  
+
+**Relación:** **Incluye → Mostrar Producto**  
+
+**Descripción:**  
+Permite al usuario crear un nuevo pedido seleccionando productos del catálogo. Durante este proceso, el sistema genera automáticamente una o varias **Líneas de Pedido**, donde se almacena:
+- Producto seleccionado  
+- Cantidad  
+- Precio unitario  
+- Subtotal  
+
+El pedido queda asociado al usuario que lo realiza y se registra con su fecha y hora de creación.
+
+---
+
+## Caso de Uso: Mostrar Pedido (Usuario)
+
+**Actor:** Usuario (autenticado)  
+
+**Descripción:**  
+Permite al usuario consultar **únicamente sus propios pedidos**. El sistema muestra:
+- Información general del pedido (precio total, fecha/hora y estado)
+- Las líneas de pedido asociadas
+- El historial de pedidos realizados
+- Los pedidos pendientes  
+
+Este caso de uso es distinto al del administrador, ya que el usuario no puede acceder a pedidos de otros usuarios.
+
+---
+
+## Caso de Uso: Cancelar Pedido
+
+**Actor:** Usuario (autenticado)  
+
+**Descripción:**  
+Permite al usuario cancelar un pedido propio siempre que el estado del mismo lo permita. El sistema actualiza el estado del pedido y registra el cambio correspondiente.
+
+
 
 
 
