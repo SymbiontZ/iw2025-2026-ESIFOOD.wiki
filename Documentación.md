@@ -73,16 +73,14 @@ classDiagram
         class TipoUsuario {
                 String nombre 
         }
-    
-        class EstadoUsuario {
-                String nombre 
-        }
+
     
         %% --- Pedidos ---
         class Pedido {
                 BigDecimal precio 
                 LocalDateTime fechaHora 
                 String observaciones 
+                Boolean esRecogida
         }
         class EstadoPedido {
                 String nombre 
@@ -128,7 +126,6 @@ classDiagram
     
         %% --- Usuario ---
         Usuario "*" -- "1" TipoUsuario : tipo
-        Usuario "*" -- "1" EstadoUsuario : estado
         Usuario "1" -- "*" Pedido : realiza
     
         %% --- Pedido ---
