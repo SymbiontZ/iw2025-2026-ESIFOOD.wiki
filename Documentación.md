@@ -729,7 +729,7 @@ http://esifoodapp-env.eba-zkzipffr.us-east-1.elasticbeanstalk.com/
 
 La configuración de despliegue se apoya en un fichero `application.yml` orientado a producción, donde se evita “hardcodear” valores sensibles utilizando **variables de entorno**.
 
-### 2.1. Puerto del servidor
+### 5.2.1) Puerto del servidor
 
 El puerto HTTP del servidor se define mediante variable de entorno con un valor por defecto:
 
@@ -739,4 +739,34 @@ El puerto HTTP del servidor se define mediante variable de entorno con un valor 
 server:
   port: ${SERVER_PORT:5000}
 ```
+Esto permite que el mismo paquete `.jar` sea ejecutable en distintos entornos sin cambiar código.
+
+### 5.2.2) Base de datos y pool de conexiones
+
+Se utiliza **PostgreSQL gestionado en Supabase** como sistema de persistencia. La conexión a la base de datos se configura mediante **variables de entorno**, evitando incluir credenciales sensibles en el repositorio:
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+- `DB_DRIVER` (por defecto `org.postgresql.Driver`)
+
+Además, se configura el pool de conexiones **HikariCP** para asegurar un uso eficiente de recursos y un rendimiento estable en producción:
+
+```yaml
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      auto-commit: true
+```
+
+
 
