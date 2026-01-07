@@ -395,6 +395,165 @@ Este caso de uso es distinto al del administrador, ya que el usuario no puede ac
 Permite al usuario cancelar un pedido propio siempre que el estado del mismo lo permita. El sistema actualiza el estado del pedido y registra el cambio correspondiente.
 
 
+# 4) Pruebas
 
+En el proyecto se han implementado pruebas automáticas unitarias e integraciones siguiendo la metodología y objetivos descritos en el documento de la asignatura, de forma que se valida tanto la lógica interna de los servicios (sin depender de infraestructura) como el comportamiento conjunto de los componentes principales (servicios + repositorios + base de datos). La estrategia seguida separa claramente ambos niveles: por un lado, las pruebas unitarias se centran en comprobar reglas de negocio y flujos de decisión dentro de servicios como PedidoService, ProductoService y UsuarioService, utilizando dobles (mocks) para aislar la clase bajo prueba; por otro lado, las pruebas de integración se ejecutan sobre un contexto real de Spring Boot con base de datos embebida (H2 en memoria), verificando que las consultas de repositorio, la persistencia JPA y el comportamiento transaccional funcionan correctamente de extremo a extremo. Todas las pruebas se ejecutan automáticamente mediante Maven (mvn clean verify), integrándose en el ciclo de construcción del proyecto y permitiendo detectar regresiones de forma temprana.
+
+## Pruebas unitarias (JUnit 5 + Mockito)
+
+Las pruebas unitarias se han implementado usando JUnit 5 y Mockito, aislando dependencias externas (repositorios) para centrarse únicamente en la lógica del servicio. Para ello se utiliza la extensión de Mockito y la inyección automática del servicio real con dependencias simuladas:
+
+```test
+@ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
+class PedidoServiceTest {
+
+    @Mock PedidoRepository pedidoRepository;
+    @InjectMocks PedidoService pedidoService;
+
+    ...
+}
+```
+
+Explicación:
+
+- @Mock crea un doble del PedidoRepository, evitando el acceso a base de datos.
+
+- @InjectMocks construye PedidoService e inyecta el mock automáticamente.
+
+- Con esto se prueba únicamente el comportamiento del servicio, sin infraestructura real.
+
+### Caso 1: asignación automática de fechaHora en creación de pedidos
+
+En PedidoService.create(...) existe una regla de negocio: si el pedido llega sin fecha, el sistema la asigna automáticamente con LocalDateTime.now(). Esto se valida con una prueba unitaria:
+
+```test
+@Test
+void create_setsFechaHoraWhenNull_andSaves() {
+    Pedido pedido = new Pedido();
+    pedido.setEstado(new EstadoPedido("CREADO"));
+    pedido.setUsuario(mock(Usuario.class));
+    pedido.setPrecio(new BigDecimal("10.00"));
+    pedido.setFechaHora(null);
+
+    when(pedidoRepository.save(any(Pedido.class))).thenAnswer(inv -> inv.getArgument(0));
+
+    Pedido saved = pedidoService.create(pedido);
+
+    assertNotNull(saved.getFechaHora(), "Debe asignar fechaHora si viene null");
+    verify(pedidoRepository).save(pedido);
+}
+```
+
+Explicación:
+
+- Se crea un Pedido con fechaHora = null.
+
+- El repositorio se simula para devolver el mismo objeto guardado.
+
+- Se comprueba que tras create(...) la fecha ya no es null.
+
+- Con verify(...) se confirma que el servicio persiste el pedido.
+
+### Caso 2: actualización de campos y persistencia
+
+La lógica de update(id, datos) se prueba verificando que los campos se actualizan sobre el pedido existente y se llama a save(...):
+
+```test
+@Test
+void update_updatesFields_andSaves() {
+    Long id = 7L;
+
+    Pedido existente = new Pedido();
+    existente.setId(id);
+    existente.setEstado(new EstadoPedido("CREADO"));
+    existente.setUsuario(mock(Usuario.class));
+    existente.setPrecio(new BigDecimal("5.00"));
+    existente.setFechaHora(LocalDateTime.of(2025, 1, 1, 10, 0));
+    existente.setObservaciones("old");
+
+    Pedido datos = new Pedido();
+    datos.setEstado(new EstadoPedido("PAGADO"));
+    datos.setUsuario(mock(Usuario.class));
+    datos.setPrecio(new BigDecimal("12.50"));
+    datos.setFechaHora(LocalDateTime.of(2025, 2, 2, 12, 0));
+    datos.setObservaciones("new");
+
+    when(pedidoRepository.findById(id)).thenReturn(Optional.of(existente));
+    when(pedidoRepository.save(any(Pedido.class))).thenAnswer(inv -> inv.getArgument(0));
+
+    Pedido actualizado = pedidoService.update(id, datos);
+
+    assertEquals("PAGADO", actualizado.getEstado().getNombre());
+    assertEquals(new BigDecimal("12.50"), actualizado.getPrecio());
+    assertEquals(LocalDateTime.of(2025, 2, 2, 12, 0), actualizado.getFechaHora());
+    assertEquals("new", actualizado.getObservaciones());
+    verify(pedidoRepository).save(existente);
+}
+```
+
+### Caso 3: control de error cuando el recurso no existe
+
+```test
+@Test
+void update_throwsWhenPedidoNotFound() {
+    Long id = 404L;
+    when(pedidoRepository.findById(id)).thenReturn(Optional.empty());
+
+    RuntimeException ex = assertThrows(RuntimeException.class, () -> pedidoService.update(id, new Pedido()));
+    assertTrue(ex.getMessage().toLowerCase().contains("no encontrado"));
+}
+```
+
+Este caso garantiza que el servicio gestiona correctamente situaciones de error y evita estados inconsistentes.
+
+## Pruebas de integración (Spring Boot + H2 + JPA)
+
+Además de las unitarias, se han implementado pruebas de integración que levantan el contexto real del sistema, con repositorios verdaderos y una base de datos embebida H2, configurada mediante un perfil de test:
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:h2:mem:esifoodtest;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+```
+
+Estas pruebas permiten validar relaciones JPA, consultas derivadas y comportamiento transaccional en un entorno controlado y reproducible.
+
+### Pruebas de flujo completo (FlowIT)
+
+Se incluyen pruebas de tipo end-to-end que validan el flujo completo de creación y persistencia de entidades mediante servicios reales, comprobando que:
+
+- Los datos se guardan correctamente en la base de datos.
+
+- Se aplican reglas de negocio (como asignación automática de fechas).
+
+- Las relaciones entre entidades funcionan correctamente.
+
+## Ejecución automática
+
+Todas las pruebas se ejecutan automáticamente dentro del ciclo de construcción del proyecto mediante Maven:
+
+```bash
+mvn clean verify
+```
+
+Esto asegura que tanto las pruebas unitarias como las de integración se ejecutan en cada compilación, detectando errores de forma temprana y garantizando la estabilidad del sistema.
+
+## Cobertura por módulos
+
+Finalmente, la cobertura de pruebas se distribuye de forma coherente entre los módulos principales del sistema:
+
+- **Módulo de Pedidos**
+Incluye pruebas unitarias del PedidoService, verificando reglas de negocio como creación, actualización y control de errores, así como pruebas de integración que validan la persistencia y el flujo completo de creación de pedidos.
+
+- **Módulo de Usuarios**
+Se han desarrollado pruebas unitarias del UsuarioService que cubren validaciones de duplicados, actualización de datos y gestión del estado activo/inactivo, garantizando el cumplimiento de las reglas de negocio definidas.
+
+- **Módulo de Productos**
+Se incluyen pruebas unitarias del ProductoService para validar búsquedas, disponibilidad y persistencia, además de pruebas de integración sobre ProductoRepository que verifican consultas por nombre, tipo y disponibilidad.
+
+Esta distribución asegura que los elementos clave del sistema están correctamente verificados tanto a nivel de lógica interna como de integración, cumpliendo con los requisitos de calidad y robustez establecidos para el proyecto.
 
 
