@@ -524,7 +524,13 @@ El diagrama de clases permite visualizar de forma clara las relaciones entre usu
 
 ---
 
-## 3.5) Construcción y empaquetado
+## 3.5) Wireframes
+
+Utilizando la herramienta Balsamiq hemos realizado los siguientes [wireframes](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/wireframe.pdf)
+
+---
+
+## 3.6) Construcción y empaquetado
 
 El proyecto se construye utilizando **Apache Maven**, que se encarga de:
 
@@ -537,7 +543,7 @@ Como resultado del proceso de construcción se obtiene un **fichero JAR ejecutab
 
 ---
 
-## 3.6) Decisiones de diseño relevantes
+## 3.7) Decisiones de diseño relevantes
 
 Entre las principales decisiones de diseño adoptadas destacan:
 
