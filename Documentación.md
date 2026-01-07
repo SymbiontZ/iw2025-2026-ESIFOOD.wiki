@@ -398,6 +398,159 @@ Este caso de uso es distinto al del administrador, ya que el usuario no puede ac
 **Descripción:**  
 Permite al usuario cancelar un pedido propio siempre que el estado del mismo lo permita. El sistema actualiza el estado del pedido y registra el cambio correspondiente.
 
+# 3) Diseño y Construcción
+
+## 3.1) Enfoque arquitectónico general
+
+El sistema se ha diseñado siguiendo una **arquitectura por capas**, separando claramente la lógica de presentación, la lógica de negocio y el acceso a datos. Esta aproximación mejora la mantenibilidad, escalabilidad y testabilidad del sistema, y se ajusta a las buenas prácticas promovidas por Spring Boot y la asignatura de Ingeniería Web.
+
+La aplicación se divide en dos grandes bloques principales:
+
+- **Backend**, implementado con **Spring Boot**, responsable de la lógica de negocio, la persistencia de datos y el control transaccional.
+- **Frontend**, desarrollado con **Vaadin**, que actúa como capa de presentación e interactúa directamente con los servicios del backend.
+
+Además, se ha optado por una **organización del código por dominios funcionales**, de forma que cada área principal del sistema agrupa sus propios modelos, servicios y repositorios.
+
+---
+
+## 3.2) Organización del proyecto
+
+### 3.2.1) Estructura general
+
+El proyecto sigue la estructura estándar de un proyecto Maven con Spring Boot:
+
+- `src/main/java`: código fuente del backend.
+- `src/main/resources`: recursos de configuración.
+- `frontend/`: código de la interfaz Vaadin.
+- `docs/`: documentación del proyecto.
+- `.github/`: configuración del repositorio.
+- `src/test`: pruebas automáticas.
+
+El punto de entrada de la aplicación es la clase `EsiFoodApplication.java`, desde la cual se inicializa el contexto de Spring y el resto de componentes del sistema.
+
+---
+
+### 3.2.2) Organización por dominios
+
+Dentro del paquete principal `es.uca.esifoodteam`, el código se organiza por **dominios funcionales**, reflejando los principales conceptos del sistema:
+
+- `usuarios`
+- `pedidos`
+- `productos`
+- `cart`
+- `admin`
+- `establecimientos`
+- `home`
+- `common`
+
+Cada dominio contiene sus propias clases de modelo, servicios, repositorios y vistas Vaadin, evitando dependencias innecesarias entre módulos y facilitando el mantenimiento y evolución del sistema.
+
+---
+
+## 3.3) Backend: diseño por capas con Spring Boot
+
+El backend sigue una arquitectura clásica de **tres capas**:
+
+### 3.3.1) Capa de persistencia (Model / Repository)
+
+La capa de persistencia está formada por **entidades JPA** que representan el modelo de datos y por repositorios Spring Data JPA encargados del acceso a la base de datos.
+
+Las entidades están correctamente anotadas con:
+- `@Entity` y `@Table`
+- Relaciones `@OneToMany`, `@ManyToOne` y `@ManyToMany`
+- Estrategias de herencia (`@Inheritance(strategy = JOINED)` en la jerarquía de productos)
+
+Entre las entidades principales se encuentran:
+- `Usuario` y `TipoUsuario`
+- `Pedido`, `LineaPedido`, `EstadoPedido` y `ActualizacionPedido`
+- `Producto`, `Simple`, `Menu`, `Ingrediente` y `TipoProducto`
+
+Se han modelado relaciones reales del dominio, como:
+- Un usuario puede realizar varios pedidos.
+- Un pedido contiene múltiples líneas.
+- Los productos pueden estar compuestos por ingredientes.
+- Los menús reutilizan productos simples.
+
+Asimismo, se ha incorporado **auditoría automática** mediante `AuditingEntityListener`, permitiendo registrar fechas de creación y modificación, así como el usuario responsable de los cambios.
+
+---
+
+### 3.3.2) Capa de servicios (Service)
+
+La **lógica de negocio** se centraliza en la capa de servicios, anotada con `@Service`. Esta capa actúa como intermediaria entre la interfaz Vaadin y la capa de persistencia.
+
+Por ejemplo, el servicio `UsuarioService`:
+- Implementa validaciones de negocio (emails y teléfonos duplicados).
+- Controla el estado activo/inactivo de los usuarios.
+- Gestiona transacciones mediante `@Transactional`.
+- Incorpora consideraciones de **protección de datos (RGPD)**, evitando almacenar información sensible en los campos de auditoría y permitiendo la anonimización de usuarios.
+
+El servicio `PedidoService`:
+- Centraliza la creación y actualización de pedidos.
+- Gestiona automáticamente fechas y estados.
+- Permite consultar pedidos por usuario, estado o rango temporal.
+
+Esta separación favorece la reutilización de la lógica de negocio, evita duplicación de código y facilita futuras pruebas unitarias.
+
+---
+
+### 3.3.3) Capa de presentación (Vaadin)
+
+La capa de presentación está implementada con **Vaadin**, siguiendo un enfoque por capas:
+
+- **Vistas**: componentes visuales y pantallas de la aplicación.
+- **Servicios**: inyectados mediante Spring para acceder a la lógica de negocio.
+- **Rutas**: definidas en archivos como `routes.tsx` y `layouts.json`.
+
+El código del frontend se encuentra en el directorio `frontend/`, donde se distinguen:
+- Archivos de configuración (`vaadin.ts`, `vaadin-react.tsx`)
+- Definición de rutas de navegación
+- Estilos CSS (`styles/`)
+- Recursos generados automáticamente por Vaadin
+
+Este enfoque permite un desarrollo integrado frontend-backend sin necesidad de una API REST explícita, reduciendo la complejidad del sistema.
+
+---
+
+## 3.4) Modelo de datos y diseño de clases
+
+El diseño del modelo de datos se ha realizado siguiendo principios de **normalización** y **coherencia semántica**, reflejados en el diagrama de clases del sistema.
+
+Aspectos destacados del diseño:
+- Uso de herencia para representar distintos tipos de productos.
+- Separación explícita de estados (`EstadoPedido`, `TipoUsuario`).
+- Registro del historial de cambios de los pedidos mediante `ActualizacionPedido`.
+- Uso de entidades intermedias como `LineaPedido` para representar relaciones complejas.
+
+El diagrama de clases permite visualizar de forma clara las relaciones entre usuarios, pedidos y productos, facilitando tanto el desarrollo como el mantenimiento del sistema.
+
+---
+
+## 3.5) Construcción y empaquetado
+
+El proyecto se construye utilizando **Apache Maven**, que se encarga de:
+
+- La gestión de dependencias.
+- La compilación del código.
+- La ejecución de pruebas.
+- La generación del artefacto final.
+
+Como resultado del proceso de construcción se obtiene un **fichero JAR ejecutable**, que incluye tanto el backend como la interfaz Vaadin, permitiendo desplegar la aplicación de forma sencilla en cualquier entorno compatible con Java.
+
+---
+
+## 3.6) Decisiones de diseño relevantes
+
+Entre las principales decisiones de diseño adoptadas destacan:
+
+- Organización del código por dominios funcionales.
+- Centralización de la lógica de negocio en servicios.
+- Integración directa de Vaadin con Spring Boot.
+- Inclusión de auditoría y consideraciones RGPD desde el diseño inicial.
+- Modelado explícito del ciclo de vida de los pedidos.
+
+Estas decisiones han permitido construir un sistema modular, extensible y alineado con los objetivos del proyecto.
+
 
 # 4) Pruebas
 
