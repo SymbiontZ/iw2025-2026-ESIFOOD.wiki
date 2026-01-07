@@ -399,7 +399,7 @@ Permite al usuario cancelar un pedido propio siempre que el estado del mismo lo 
 
 En el proyecto se han implementado pruebas automáticas unitarias e integraciones siguiendo la metodología y objetivos descritos en el documento de la asignatura, de forma que se valida tanto la lógica interna de los servicios (sin depender de infraestructura) como el comportamiento conjunto de los componentes principales (servicios + repositorios + base de datos). La estrategia seguida separa claramente ambos niveles: por un lado, las pruebas unitarias se centran en comprobar reglas de negocio y flujos de decisión dentro de servicios como PedidoService, ProductoService y UsuarioService, utilizando dobles (mocks) para aislar la clase bajo prueba; por otro lado, las pruebas de integración se ejecutan sobre un contexto real de Spring Boot con base de datos embebida (H2 en memoria), verificando que las consultas de repositorio, la persistencia JPA y el comportamiento transaccional funcionan correctamente de extremo a extremo. Todas las pruebas se ejecutan automáticamente mediante Maven (mvn clean verify), integrándose en el ciclo de construcción del proyecto y permitiendo detectar regresiones de forma temprana.
 
-## Pruebas unitarias (JUnit 5 + Mockito)
+## 4.1) Pruebas unitarias (JUnit 5 + Mockito)
 
 Las pruebas unitarias se han implementado usando JUnit 5 y Mockito, aislando dependencias externas (repositorios) para centrarse únicamente en la lógica del servicio. Para ello se utiliza la extensión de Mockito y la inyección automática del servicio real con dependencias simuladas:
 
@@ -422,7 +422,7 @@ Explicación:
 
 - Con esto se prueba únicamente el comportamiento del servicio, sin infraestructura real.
 
-### Caso 1: asignación automática de fechaHora en creación de pedidos
+### 4.1.1) Caso 1: asignación automática de fechaHora en creación de pedidos
 
 En PedidoService.create(...) existe una regla de negocio: si el pedido llega sin fecha, el sistema la asigna automáticamente con LocalDateTime.now(). Esto se valida con una prueba unitaria:
 
@@ -454,7 +454,7 @@ Explicación:
 
 - Con verify(...) se confirma que el servicio persiste el pedido.
 
-### Caso 2: actualización de campos y persistencia
+### 4.1.2) Caso 2: actualización de campos y persistencia
 
 La lógica de update(id, datos) se prueba verificando que los campos se actualizan sobre el pedido existente y se llama a save(...):
 
@@ -491,7 +491,7 @@ void update_updatesFields_andSaves() {
 }
 ```
 
-### Caso 3: control de error cuando el recurso no existe
+### 4.1.3) Caso 3: control de error cuando el recurso no existe
 
 ```test
 @Test
@@ -506,7 +506,7 @@ void update_throwsWhenPedidoNotFound() {
 
 Este caso garantiza que el servicio gestiona correctamente situaciones de error y evita estados inconsistentes.
 
-## Pruebas de integración (Spring Boot + H2 + JPA)
+## 4.2) Pruebas de integración (Spring Boot + H2 + JPA)
 
 Además de las unitarias, se han implementado pruebas de integración que levantan el contexto real del sistema, con repositorios verdaderos y una base de datos embebida H2, configurada mediante un perfil de test:
 
@@ -521,7 +521,7 @@ spring:
 
 Estas pruebas permiten validar relaciones JPA, consultas derivadas y comportamiento transaccional en un entorno controlado y reproducible.
 
-### Pruebas de flujo completo (FlowIT)
+### 4.2.1) Pruebas de flujo completo (FlowIT)
 
 Se incluyen pruebas de tipo end-to-end que validan el flujo completo de creación y persistencia de entidades mediante servicios reales, comprobando que:
 
@@ -531,7 +531,7 @@ Se incluyen pruebas de tipo end-to-end que validan el flujo completo de creació
 
 - Las relaciones entre entidades funcionan correctamente.
 
-## Ejecución automática
+## 4.3) Ejecución automática
 
 Todas las pruebas se ejecutan automáticamente dentro del ciclo de construcción del proyecto mediante Maven:
 
@@ -541,7 +541,7 @@ mvn clean verify
 
 Esto asegura que tanto las pruebas unitarias como las de integración se ejecutan en cada compilación, detectando errores de forma temprana y garantizando la estabilidad del sistema.
 
-## Cobertura por módulos
+## 4.4) Cobertura por módulos
 
 Finalmente, la cobertura de pruebas se distribuye de forma coherente entre los módulos principales del sistema:
 
