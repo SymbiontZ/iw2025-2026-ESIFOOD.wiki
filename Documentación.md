@@ -154,6 +154,7 @@ classDiagram
 
 ### 2.2.3)Usuario
 
+![Casos de Uso Usuario](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/caso_uso_usuario_v01.png)
 
 ## 2.3) Descripción de Casos de Uso
 
