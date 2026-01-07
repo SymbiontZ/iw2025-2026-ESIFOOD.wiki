@@ -710,4 +710,33 @@ Se incluyen pruebas unitarias del ProductoService para validar búsquedas, dispo
 
 Esta distribución asegura que los elementos clave del sistema están correctamente verificados tanto a nivel de lógica interna como de integración, cumpliendo con los requisitos de calidad y robustez establecidos para el proyecto.
 
+# 5) Despliegue y Operaciones
+
+## 5.1) Entorno de despliegue
+
+La aplicación se despliega en **AWS Elastic Beanstalk** sobre un entorno **Windows**. Para la ejecución se utiliza **Java 21.0.6**, y el arranque del servicio se realiza a través del mecanismo estándar de Spring Boot.
+
+El sistema se ha probado tanto en acceso **público** (mediante URL) como en escenarios con **IP privada** para entornos internos, lo que permite cubrir dos contextos habituales:
+- acceso desde Internet para la demo/defensa;
+- acceso interno en redes privadas (por ejemplo, entornos controlados o corporativos).
+
+**URL de despliegue (público):**  
+http://esifoodapp-env.eba-zkzipffr.us-east-1.elasticbeanstalk.com/
+
+---
+
+## 5.2) Configuración de la aplicación (application.yml)
+
+La configuración de despliegue se apoya en un fichero `application.yml` orientado a producción, donde se evita “hardcodear” valores sensibles utilizando **variables de entorno**.
+
+### 2.1. Puerto del servidor
+
+El puerto HTTP del servidor se define mediante variable de entorno con un valor por defecto:
+
+- `SERVER_PORT` (por defecto `5000`)
+
+```yaml
+server:
+  port: ${SERVER_PORT:5000}
+```
 
