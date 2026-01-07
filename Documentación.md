@@ -52,8 +52,9 @@ Los frameworks a utilizar serán Spring y Vaadin.
 | Hito 11 | Documentación técnica y despliegue final | 3 de Enero |  
 | Hito Final | Entrega del proyecto y defensa obligatoria | 8 de enero |
 
+# 2) Analisis
 
-## Diagrama de Clases (Mermaid)
+## 2.1) Diagrama de Clases (Mermaid)
 
 ```mermaid
 classDiagram 
@@ -144,22 +145,22 @@ classDiagram
         Simple "*" -- "1" TipoProducto : pertenece_a
 ```
 
-## Diagramas de Casos de Uso
+## 2.2) Diagramas de Casos de Uso
 
-### Actores
+### 2.2.1) Actores
 * Administrador
 * Usuario
 
-### Administrador
+### 2.2.2)Administrador
 
 ![Casos de Uso Administrador](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/caso_uso_admin_v02.png)
 
-### Usuario
+### 2.2.3)Usuario
 
 
-## Descripción de Casos de Uso
+## 2.3) Descripción de Casos de Uso
 
-### Consideraciones generales
+### 2.3.1) Consideraciones generales
 
 El sistema distingue dos actores principales: **Administrador** y **Usuario**.  
 La mayoría de los casos de uso requieren que el actor esté **previamente autenticado**, garantizando que cada uno acceda únicamente a las funcionalidades que le corresponden y protegiendo la integridad de los datos.
@@ -174,7 +175,7 @@ Los bloques “Gestionar Usuario”, “Gestionar Pedido”, “Gestionar Produc
 
 ---
 
-### Casos de Uso – Administrador
+### 2.3.2) Casos de Uso – Administrador
 
 **Caso de Uso: Crear Usuario**
 
@@ -320,7 +321,7 @@ Permite modificar los datos de un establecimiento existente.
 
 ---
 
-### Casos de Uso – Usuario
+### 2.3.3) Casos de Uso – Usuario
 
 **Caso de Uso: Crear Usuario (Registro)**
 
