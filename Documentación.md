@@ -53,7 +53,7 @@ Los frameworks a utilizar serán Spring y Vaadin.
 | Hito Final | Entrega del proyecto y defensa obligatoria | 8 de enero |
 
 
-# Diagrama de Clases (Mermaid)
+## Diagrama de Clases (Mermaid)
 
 ```mermaid
 classDiagram 
@@ -144,9 +144,9 @@ classDiagram
         Simple "*" -- "1" TipoProducto : pertenece_a
 ```
 
-# Diagramas de Casos de Uso
+## Diagramas de Casos de Uso
 
-## Actores
+### Actores
 * Administrador
 * Usuario
 
