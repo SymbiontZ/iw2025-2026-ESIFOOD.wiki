@@ -154,14 +154,17 @@ classDiagram
 
 ![Casos de Uso Administrador](https://github.com/SymbiontZ/iw2025-2026-ESIFOOD/blob/main/docs/caso_uso_admin_v02.png)
 
-# Descripción de Casos de Uso
+### Usuario
 
-## Consideraciones generales
+
+## Descripción de Casos de Uso
+
+### Consideraciones generales
 
 El sistema distingue dos actores principales: **Administrador** y **Usuario**.  
 La mayoría de los casos de uso requieren que el actor esté **previamente autenticado**, garantizando que cada uno acceda únicamente a las funcionalidades que le corresponden y protegiendo la integridad de los datos.
 
-### Excepciones (no requieren autenticación)
+**Excepciones (no requieren autenticación)**
 - **Crear Usuario (Usuario)**: permite el registro inicial en el sistema.
 - **Mostrar Producto (Usuario)**: permite consultar el catálogo público de productos.
 
@@ -171,9 +174,9 @@ Los bloques “Gestionar Usuario”, “Gestionar Pedido”, “Gestionar Produc
 
 ---
 
-# Casos de Uso – Administrador
+### Casos de Uso – Administrador
 
-## Caso de Uso: Crear Usuario
+**Caso de Uso: Crear Usuario**
 
 **Actor:** Administrador  
 
@@ -182,7 +185,7 @@ Permite al administrador crear nuevos usuarios en el sistema, indicando datos co
 
 ---
 
-## Caso de Uso: Modificar Usuario
+**Caso de Uso: Modificar Usuario**
 
 **Actor:** Administrador  
 
@@ -191,7 +194,7 @@ Permite modificar la información de un usuario existente, incluyendo sus datos 
 
 ---
 
-## Caso de Uso: Mostrar Usuario
+**Caso de Uso: Mostrar Usuario**
 
 **Actor:** Administrador  
 
@@ -200,7 +203,7 @@ Permite consultar la información completa de los usuarios registrados en el sis
 
 ---
 
-## Caso de Uso: Eliminar Usuario
+**Caso de Uso: Eliminar Usuario**
 
 **Actor:** Administrador  
 
@@ -209,7 +212,7 @@ Permite eliminar o desactivar usuarios que ya no deben tener acceso al sistema.
 
 ---
 
-## Caso de Uso: Crear Ingrediente
+**Caso de Uso: Crear Ingrediente**
 
 **Actor:** Administrador  
 
@@ -218,7 +221,7 @@ Permite crear nuevos ingredientes indicando su nombre, stock y precio, que poste
 
 ---
 
-## Caso de Uso: Modificar Ingrediente
+**Caso de Uso: Modificar Ingrediente**
 
 **Actor:** Administrador  
 
@@ -227,7 +230,7 @@ Permite modificar los datos de un ingrediente existente, como el stock o el prec
 
 ---
 
-## Caso de Uso: Mostrar Ingrediente
+**Caso de Uso: Mostrar Ingrediente**
 
 **Actor:** Administrador  
 
@@ -236,7 +239,7 @@ Permite consultar la información de los ingredientes registrados en el sistema.
 
 ---
 
-## Caso de Uso: Eliminar Ingrediente
+**Caso de Uso: Eliminar Ingrediente**
 
 **Actor:** Administrador  
 
@@ -245,7 +248,7 @@ Permite eliminar ingredientes que ya no se utilicen, manteniendo el inventario a
 
 ---
 
-## Caso de Uso: Crear Producto
+**Caso de Uso: Crear Producto**
 
 **Actor:** Administrador  
 
@@ -254,7 +257,7 @@ Permite crear nuevos productos (simples o menús), indicando nombre, descripció
 
 ---
 
-## Caso de Uso: Modificar Producto
+**Caso de Uso: Modificar Producto**
 
 **Actor:** Administrador  
 
@@ -263,7 +266,7 @@ Permite modificar la información de un producto existente para actualizar su co
 
 ---
 
-## Caso de Uso: Mostrar Producto (Administrador)
+**Caso de Uso: Mostrar Producto (Administrador)**
 
 **Actor:** Administrador  
 
@@ -272,7 +275,7 @@ Permite consultar el catálogo completo de productos registrados en el sistema, 
 
 ---
 
-## Caso de Uso: Eliminar Producto
+**Caso de Uso: Eliminar Producto**
 
 **Actor:** Administrador  
 
@@ -281,7 +284,7 @@ Permite eliminar productos que ya no formen parte de la oferta del sistema.
 
 ---
 
-## Caso de Uso: Mostrar Pedido (Administrador)
+**Caso de Uso: Mostrar Pedido (Administrador)**
 
 **Actor:** Administrador  
 
@@ -290,7 +293,7 @@ Permite consultar cualquier pedido del sistema, incluyendo el usuario que lo rea
 
 ---
 
-## Caso de Uso: Modificar Pedido
+**Caso de Uso: Modificar Pedido**
 
 **Actor:** Administrador  
 
@@ -299,7 +302,7 @@ Permite modificar el estado de un pedido y registrar cambios en su historial, ge
 
 ---
 
-## Caso de Uso: Mostrar Establecimiento
+**Caso de Uso: Mostrar Establecimiento**
 
 **Actor:** Administrador  
 
@@ -308,7 +311,7 @@ Permite consultar la información de los establecimientos registrados en el sist
 
 ---
 
-## Caso de Uso: Modificar Establecimiento
+**Caso de Uso: Modificar Establecimiento**
 
 **Actor:** Administrador  
 
@@ -317,9 +320,9 @@ Permite modificar los datos de un establecimiento existente.
 
 ---
 
-# Casos de Uso – Usuario
+### Casos de Uso – Usuario
 
-## Caso de Uso: Crear Usuario (Registro)
+**Caso de Uso: Crear Usuario (Registro)**
 
 **Actor:** Usuario (no autenticado)  
 
@@ -328,7 +331,7 @@ Permite a un usuario registrarse por primera vez en el sistema introduciendo sus
 
 ---
 
-## Caso de Uso: Modificar Usuario
+**Caso de Uso: Modificar Usuario**
 
 **Actor:** Usuario (autenticado)  
 
@@ -337,7 +340,7 @@ Permite al usuario modificar sus propios datos personales, manteniendo actualiza
 
 ---
 
-## Caso de Uso: Mostrar Usuario
+**Caso de Uso: Mostrar Usuario**
 
 **Actor:** Usuario (autenticado)  
 
@@ -346,7 +349,7 @@ Permite al usuario consultar su propia información registrada en el sistema sin
 
 ---
 
-## Caso de Uso: Mostrar Producto (Usuario)
+**Caso de Uso: Mostrar Producto (Usuario)**
 
 **Actor:** Usuario (no autenticado)  
 
@@ -355,7 +358,7 @@ Permite consultar el catálogo público de productos. El sistema muestra una **l
 
 ---
 
-## Caso de Uso: Crear Pedido
+**Caso de Uso: Crear Pedido**
 
 **Actor:** Usuario (autenticado)  
 
@@ -372,7 +375,7 @@ El pedido queda asociado al usuario que lo realiza y se registra con su fecha y 
 
 ---
 
-## Caso de Uso: Mostrar Pedido (Usuario)
+**Caso de Uso: Mostrar Pedido (Usuario)**
 
 **Actor:** Usuario (autenticado)  
 
@@ -387,7 +390,7 @@ Este caso de uso es distinto al del administrador, ya que el usuario no puede ac
 
 ---
 
-## Caso de Uso: Cancelar Pedido
+**Caso de Uso: Cancelar Pedido**
 
 **Actor:** Usuario (autenticado)  
 
