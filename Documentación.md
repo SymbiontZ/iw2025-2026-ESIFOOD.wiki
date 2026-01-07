@@ -803,23 +803,112 @@ Actualmente no se dispone de un sistema específico de centralización de logs; 
 
 ---
 
-## 3. Base de datos (Supabase)
+## 5.3) Base de datos (Supabase)
 
 La base de datos se aloja en **Supabase** como servicio gestionado de **PostgreSQL**. La aplicación se conecta a este servicio utilizando las variables de entorno configuradas en el entorno de despliegue, lo que permite desacoplar la configuración de la base de datos del código fuente.
 
-### 3.1. Poblado de datos
+### 5.3.1) Poblado de datos
 
 Para este proyecto, la base de datos se ha **poblado manualmente**, introduciendo los datos de forma individual. Este enfoque permite preparar un conjunto de datos de prueba controlado, con usuarios, roles y estados de pedido coherentes con las funcionalidades implementadas, facilitando así la validación manual del sistema durante la evaluación.
 
 ---
 
-## 4. Proceso de construcción y ejecución
+## 5.4) Proceso de construcción y ejecución
 
-### 4.1. Ejecución de la aplicación
+### 5.4.1) Ejecución de la aplicación
 
 Durante el desarrollo o en entornos de prueba, la aplicación puede ejecutarse mediante el siguiente comando:
 
 ```bash
 mvn spring-boot:run
 ```
+
+Este comando compila el proyecto y arranca la aplicación utilizando la configuración definida para el entorno correspondiente.
+
+---
+
+### 5.4.2) Perfiles de usuario
+
+El sistema define distintos perfiles de acceso que controlan las funcionalidades disponibles dentro de la aplicación:
+
+- **ADMIN**: dispone de acceso a las funcionalidades de administración y gestión del sistema.
+- **CLIENTE**: dispone de acceso a las funcionalidades propias del usuario final.
+
+Estos perfiles se utilizan para gestionar la seguridad y el control de acceso a las distintas vistas y operaciones de la aplicación, garantizando que cada tipo de usuario solo pueda acceder a las funcionalidades que le corresponden.
+
+---
+
+## 5.5) Acceso de prueba para la evaluación
+
+Con el objetivo de facilitar la evaluación del sistema, se han habilitado cuentas de prueba con diferentes niveles de permisos:
+
+- **Administrador**
+  - Email: `test@gmail.com`
+  - Contraseña: `T7eKMYvvs?jeW`
+  - Rol: `ADMIN`
+
+- **Usuario (cliente)**
+  - Email: `test3@gmail.com`
+  - Contraseña: `T7eKMYvvs?jeW`
+  - Rol: `CLIENTE`
+
+Estas credenciales permiten comprobar las distintas funcionalidades del sistema según el perfil de acceso.
+
+---
+
+## 5.6) Automatización del despliegue (CI/CD)
+
+El proyecto incorpora un flujo de **integración y despliegue continuo (CI/CD)** mediante **GitHub Actions**, definido en el archivo `main.yml`.
+
+### 5.6.1) Activación del pipeline
+
+El pipeline se ejecuta en los siguientes casos:
+- al crear o publicar una **release** en GitHub;
+- mediante ejecución manual (`workflow_dispatch`).
+
+---
+
+### 5.6.2) Construcción y análisis
+
+Durante la ejecución del pipeline se realizan las siguientes tareas:
+1. Descarga del código y configuración del entorno Maven.
+2. Obtención de la versión del proyecto desde el `pom.xml`.
+3. Construcción del proyecto con Maven, omitiendo la ejecución de tests.
+4. Análisis estático del código mediante SonarCloud.
+
+---
+
+### 5.6.3) Empaquetado y publicación
+
+Una vez generado el artefacto, el fichero `.jar` resultante se renombra a `webapp.jar` para unificar el paquete que se adjunta a la release y se utiliza posteriormente en el despliegue.
+
+El pipeline crea un borrador de release en GitHub, adjuntando el artefacto generado.
+
+---
+
+### 5.6.4) Despliegue en AWS Elastic Beanstalk
+
+Finalmente, el pipeline despliega automáticamente la aplicación en **AWS Elastic Beanstalk**, utilizando credenciales almacenadas de forma segura como **GitHub Secrets**.
+
+Este proceso permite actualizar el entorno de ejecución de forma controlada y reproducible a partir de una versión concreta del proyecto.
+
+---
+
+## 5.7) Operación y mantenimiento
+
+### 5.7.1) Estrategia de actualización
+
+Las actualizaciones del sistema se realizan generando una nueva release en GitHub, lo que desencadena automáticamente el pipeline de construcción y despliegue. Este enfoque garantiza la trazabilidad entre versiones, código fuente y despliegues.
+
+---
+
+### 5.7.2) Observabilidad y estado actual
+
+Actualmente no se dispone de un sistema específico de monitorización ni de centralización de logs. La verificación del correcto funcionamiento del sistema se realiza mediante pruebas funcionales manuales accediendo a la aplicación desplegada.
+
+Como posibles mejoras futuras se contemplan:
+- integración con sistemas de logging centralizado;
+- métricas de estado y salud de la aplicación;
+- mecanismos de alerta ante fallos o caídas del servicio.
+
 
