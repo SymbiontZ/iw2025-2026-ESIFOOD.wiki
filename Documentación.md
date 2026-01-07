@@ -767,6 +767,17 @@ spring:
       max-lifetime: 1800000
       auto-commit: true
 ```
+## 5.2.3) Persistencia JPA
 
+Para el acceso a datos se emplea **Hibernate/JPA** como ORM. Con el objetivo de facilitar la evolución del modelo de datos durante el desarrollo, se ha configurado la propiedad:
+
+- `spring.jpa.hibernate.ddl-auto=update`
+
+```yaml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+```
 
 
