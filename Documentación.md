@@ -780,4 +780,46 @@ spring:
       ddl-auto: update
 ```
 
+Esta configuración permite que el esquema de la base de datos se actualice automáticamente en función de las entidades definidas en el proyecto. En un entorno de producción más restrictivo, esta estrategia podría sustituirse por migraciones controladas, pero resulta adecuada para el alcance del proyecto académico, ya que facilita iteraciones rápidas durante el desarrollo.
+
+---
+
+## 5.2.4) Logging
+
+Se han definido niveles de logging detallados para facilitar la depuración y el seguimiento del comportamiento de la aplicación:
+
+```yaml
+logging:
+  level:
+    org:
+      springframework:
+        web: DEBUG
+        orm: DEBUG
+        jdbc: DEBUG
+    es.uca.esifood: DEBUG
+```
+
+Actualmente no se dispone de un sistema específico de centralización de logs; el diagnóstico de incidencias se realiza a través de la salida estándar del entorno de ejecución y la observación directa del comportamiento de la aplicación en tiempo de ejecución.
+
+---
+
+## 3. Base de datos (Supabase)
+
+La base de datos se aloja en **Supabase** como servicio gestionado de **PostgreSQL**. La aplicación se conecta a este servicio utilizando las variables de entorno configuradas en el entorno de despliegue, lo que permite desacoplar la configuración de la base de datos del código fuente.
+
+### 3.1. Poblado de datos
+
+Para este proyecto, la base de datos se ha **poblado manualmente**, introduciendo los datos de forma individual. Este enfoque permite preparar un conjunto de datos de prueba controlado, con usuarios, roles y estados de pedido coherentes con las funcionalidades implementadas, facilitando así la validación manual del sistema durante la evaluación.
+
+---
+
+## 4. Proceso de construcción y ejecución
+
+### 4.1. Ejecución de la aplicación
+
+Durante el desarrollo o en entornos de prueba, la aplicación puede ejecutarse mediante el siguiente comando:
+
+```bash
+mvn spring-boot:run
+```
 
